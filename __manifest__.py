@@ -5,7 +5,7 @@
     'company': 'PowerOn',
     'application': False,
     'category': 'Productivity/Other',
-    'version': '18.0.1.1.0',
+    'version': '20.0.1.1.0',
     'summary': """
         Multi-company signature management for branded email communications""",
     'description': """
@@ -26,7 +26,7 @@ Features:
 - Effects all Chatter communications.
     """,
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'views/user_signatures_view.xml',
         'views/user_signatures_config_settings.xml',
         'views/res_user_signatures.xml',

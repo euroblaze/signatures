@@ -8,11 +8,10 @@ class UserSignatures(models.Model):
     _name = 'user.signatures'
     _description = 'User Signatures'
     _rec_name = 'x_name'
-    _sql_constraints = [
-        ('unique_employee_company_signature',
-         'UNIQUE (x_employee_id, x_company_id)',
-         'An employee can only have one signature per company!')
-    ]
+    _unique_employee_company_signature = models.Constraint(
+        'UNIQUE (x_employee_id, x_company_id)',
+        'An employee can only have one signature per company!',
+    )
 
     x_employee_id = fields.Many2one(
         'hr.employee',
@@ -136,6 +135,6 @@ class ResUsers(models.Model):
                 user.signature = user.x_user_signature_id.x_signature
 
     def _compute_use_user_signture(self):
-        config_enabled = self.env['ir.config_parameter'].sudo().get_param('x_user_signatures.permission', False)
+        config_enabled = self.env['ir.config_parameter'].sudo().get_bool('x_user_signatures.permission')
         for user in self:
             user['x_use_user_signatures'] = config_enabled and bool(user.employee_ids)
